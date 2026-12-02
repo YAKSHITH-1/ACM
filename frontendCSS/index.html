@@ -712,7 +712,7 @@
         const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" || window.location.protocol === "file:";
         let configuredApi = (typeof window !== "undefined" && window.APP_CONFIG && window.APP_CONFIG.API_BASE_URL)
           ? window.APP_CONFIG.API_BASE_URL.replace(/\/$/, "")
-          : "https://api.acmjit.com/api";
+          : "https://acm-polu.onrender.com/api";
         if (configuredApi && !configuredApi.endsWith("/api") && !configuredApi.includes("localhost") && !configuredApi.includes("127.0.0.1")) {
           configuredApi = `${configuredApi}/api`;
         }
@@ -758,7 +758,7 @@
     })();
   </script>
   <script src="JS/animated-dots-bg.js"></script>
-  <script src="main.js?v=2.0.2"></script>
+  <script src="main.js?v=2.0.3"></script>
 
 
   <script>
