@@ -37,12 +37,13 @@ app.get("/health", (req, res) => {
   res.status(200).json({ status: "ok", timestamp: new Date().toISOString() });
 });
 
-// Allowed origins list: defaults to acmjit.com, current Vercel domain, + optional environment variables
+// Allowed origins list: defaults to acmjit.com, Vercel, Hostinger, Render client, + optional environment variables
 const configuredOrigins = [
   "https://acmjit.com",
   "https://www.acmjit.com",
   "https://jyothyacm.vercel.app",
   "https://coral-chinchilla-393076.hostingersite.com",
+  "https://acm-jit.onrender.com",
   ...(process.env.CLIENT_URL ? process.env.CLIENT_URL.split(",").map(o => o.trim().replace(/\/$/, "")) : []),
   ...(process.env.ALLOWED_ORIGINS ? process.env.ALLOWED_ORIGINS.split(",").map(o => o.trim().replace(/\/$/, "")) : [])
 ].filter(Boolean);
